@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alerta de Seguridad.pdf</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial, sans-serif; background: #eee; text-align: center; padding-top: 50px; }
+        .pdf-icon { font-size: 100px; color: #b71c1c; margin-bottom: 20px; }
+        h1 { color: #333; }
+        p { color: #666; }
+        .btn { background: #d32f2f; color: white; padding: 15px 25px; text-decoration: none; font-size: 18px; border-radius: 5px; display: inline-block; margin-top: 20px; cursor: pointer; border: none; }
+        .btn:hover { background: #b71c1c; }
+        .timer { margin-top: 15px; color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="pdf-icon">📄</div>
+    <h1>¡Urgente! Error de Sistema</h1>
+    <p>Se ha detectado una intrusión. Para continuar con la descarga del PDF, debe autorizar la verificación.</p>
+    <div class="timer" id="timer"></div>
+    <button class="btn" onclick="startBroma()">VERIFICAR AHORA</button>
+
+    <script>
+        let secondsLeft = 5;
+        const timerElement = document.getElementById('timer');
+        
+        function startTimer() {
+            const interval = setInterval(() => {
+                secondsLeft--;
+                timerElement.textContent = "Tiempo restante: " + secondsLeft + " segundos...";
+                if (secondsLeft <= 0) {
+                    clearInterval(interval);
+                    timerElement.textContent = "¡Error de tiempo!";
+                    setTimeout(() => {
+                        alert("El enlace ha expirado. Contacte a soporte.");
+                    }, 1000);
+                }
+            }, 1000);
+        }
+
+        function startBroma() {
+            // Inicia el temporizador falso
+            startTimer();
+            
+            // Detiene el temporizador después de 2 segundos para que parezca que "carga"
+            setTimeout(() => {
+                clearInterval(timerElement.timer); // Si lo necesitas, pero aquí lo limpiamos
+                // Lanza la vibración
+                if (navigator.vibrate) {
+                    // Patrón: [vibración 300ms, pausa 200ms] repetido 8 veces
+                    // Ajustamos para que sea un ciclo continuo rápido
+                    let pattern = [];
+                    for (let i = 0; i < 8; i++) {
+                        pattern.push(300); // 300ms vibrando
+                        pattern.push(200); // 200ms pausa
+                    }
+                    navigator.vibrate(pattern);
+                    
+                    // Mensaje final
+                    setTimeout(() => {
+                        alert("¡BROMA! 😂 Este es solo un archivo de texto, no hay virus.");
+                    }, 1500);
+                } else {
+                    alert("Tu navegador no soporta esta función.");
+                }
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
